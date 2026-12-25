@@ -7,7 +7,7 @@
   const mtopMatch = /^https?:\/\/(?:(?:g-)?acs\.m\.goofish\.com|acs\.m\.taobao\.com)(?::443)?\/gw\/([^/?]+)(\/[0-9.]+)?\/?(?:\?|$)/.exec(url);
   const mtopApi = mtopMatch ? mtopMatch[1] : "";
   const hasMtopVersion = Boolean(mtopMatch?.[2]);
-  const cainiaoMatch = /^https?:\/\/(?:(?:cn(?:-unit)?-)?acs\.m\.cainiao\.com|netflow-mtop\.cainiao\.com|(?:guide-|acs4miniapp-inner\.)?acs\.m\.taobao\.com)(?::443)?\/gw\/([^/?]+)(?:\/[0-9.]+)?\/?(?:\?|$)/.exec(url);
+  const cainiaoMatch = /^https?:\/\/(?:(?:cn(?:-unit)?-)?acs\.m\.cainiao\.com|netflow-mtop\.cainiao\.com|(?:(?:guide-)?acs|acs4miniapp-inner)\.m\.taobao\.com)(?::443)?\/gw\/([^/?]+)(?:\/[0-9.]+)?\/?(?:\?|$)/.exec(url);
   const cainiaoApi = cainiaoMatch ? cainiaoMatch[1] : "";
   const taobaoImage = /^https?:\/\/(?:guide-)?acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:\/[0-9.]+)?\/?(?:\?|$)/.test(url);
   const taobaoVideo = /^https?:\/\/(?:guide-)?acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.cloudvideo\.video\.query(?:\/[0-9.]+)?\/?(?:\?|$)/.test(url);
@@ -636,9 +636,14 @@
         if (recognized) outcome = "known-fields-empty";
       }
     }
-    const cainiaoSplash = cainiaoApi === "mtop.cainiao.guoguo.nbnetflow.ads.show.cn";
-    const cainiaoBanner = ["mtop.cnwireless.CNBannerService.getBanners", "mtop.cnwireless.CNBannerService.getBannersByLngLat"].includes(cainiaoApi);
-    const cainiaoKeyword = cainiaoApi === "mtop.cainiao.adkeyword.get.cn";
+    const cainiaoApiLower = cainiaoApi.toLowerCase();
+    const cainiaoSplash = cainiaoApiLower === "mtop.cainiao.guoguo.nbnetflow.ads.show.cn";
+    const cainiaoBanner = [
+      "mtop.cnwireless.cnbannerservice.getbanners",
+      "mtop.cnwireless.cnbannerservice.getbannersbylnglat",
+      "mtop.cnwireless.cnbannerservice.getnewbannersbylnglat"
+    ].includes(cainiaoApiLower);
+    const cainiaoKeyword = cainiaoApiLower === "mtop.cainiao.adkeyword.get.cn";
     if (isResponse && (cainiaoSplash || cainiaoBanner || cainiaoKeyword)) {
       route = cainiaoSplash ? "cainiao-splash" : cainiaoBanner ? "cainiao-banner" : "cainiao-adkeyword";
       const data = readResponse();
