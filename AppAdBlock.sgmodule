@@ -1,7 +1,7 @@
 #!name = App 去广告（GitHub 版）
 #!desc = 广告 SDK 域名集中于 AppAdSDK；配合主配置提前静默丢弃，保留 App 响应过滤。
 #!author = summer87279149
-#!version = 2026.11.19.2
+#!version = 2026.12.25.1
 
 [Ruleset AppAdSDK]
 # 已确认的广告专用域名；不包含共享业务网关。
@@ -60,10 +60,36 @@ DOMAIN-SUFFIX,unityads.unity3d.com
 DOMAIN-SUFFIX,iads.unity3d.com
 DOMAIN-SUFFIX,isx.unity3d.com
 
+# TopOn / AnyThink / Taku / Smartdigimkt（海雀等聚合）
+DOMAIN-SUFFIX,anythinktech.com
+DOMAIN-SUFFIX,toponad.com
+DOMAIN-SUFFIX,toponadss.com
+DOMAIN-SUFFIX,takuad.com
+DOMAIN-SUFFIX,smartdigimkt.com
+
+# 趣盟广告（QuMengAdSDK / 芸晞）
+DOMAIN-SUFFIX,yunxish.com
+DOMAIN-SUFFIX,aiclk.com
+
+# 美数广告（MSAdSDK / AdMateX）
+DOMAIN-SUFFIX,adxdata.com
+DOMAIN-SUFFIX,admate.cn
+DOMAIN-SUFFIX,atdplus.cn
+
+# 章鱼移动广告（OctAdSDK）
+DOMAIN-SUFFIX,zhangyuyidong.cn
+
+# 旺脉广告（U_adwangmai_sdk）
+DOMAIN-SUFFIX,adwangmai.com
+
+# PTGAdSDK / FancyDSP
+DOMAIN-SUFFIX,fancydsp.com
+DOMAIN-SUFFIX,fancyapi.com
+
+# 领页广告（LingYeAdSDK / LY_AdSDK）
+DOMAIN-SUFFIX,shanghailingye.cn
+
 # 已有聚合广告 SDK、QQ 音乐及其他 App 规则
-DOMAIN,ujoy.anythinktech.com
-DOMAIN,sdk.adx.adwangmai.com
-DOMAIN,sdk-cfg.adx.adwangmai.com
 DOMAIN-SUFFIX,ubixioe.com
 DOMAIN,sdk.tianmu.mobi
 DOMAIN-SUFFIX,1rtb.net
@@ -71,8 +97,6 @@ DOMAIN-SUFFIX,1rtb.com
 DOMAIN-SUFFIX,miaozhen.com
 DOMAIN,nbnest-admonitor.cainiao.com
 DOMAIN,pre-nbnest-admonitor.cainiao.com
-DOMAIN,mpcfg.fancydsp.com
-DOMAIN,g.fancyapi.com
 DOMAIN-SUFFIX,admobile.top
 DOMAIN,ssp-sdk-api.jiguang.cn
 DOMAIN,ssp-sdk-status.jiguang.cn
